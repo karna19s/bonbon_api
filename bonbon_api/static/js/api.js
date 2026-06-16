@@ -3,9 +3,10 @@ const API_BASE = '/api';
 
 const api = {
     async request(endpoint, options = {}) {
-        const token = localStorage.getItem('bonbon_token');
+        const token = options.skipAuth ? null : localStorage.getItem('bonbon_token');
         
         const config = {
+            credentials: 'same-origin',
             headers: {
                 'Content-Type': 'application/json',
                 ...(token && { 'Authorization': `Bearer ${token}` }),
@@ -13,6 +14,7 @@ const api = {
             },
             ...options
         };
+        delete config.skipAuth;
 
         if (options.body && typeof options.body === 'object') {
             config.body = JSON.stringify(options.body);
@@ -20,37 +22,43 @@ const api = {
 
         try {
             const response = await fetch(`${API_BASE}${endpoint}`, config);
-            const data = await response.json();
+            let data = {};
+            try {
+                data = await response.json();
+            } catch (_) {
+                data = {};
+            }
 
             if (!response.ok) {
-                throw new Error(data.error || 'Ошибка сервера');
+                const err = new Error(data.error || data.msg || data.message || 'Ошибка сервера');
+                err.status = response.status;
+                err.data = data;
+                throw err;
             }
             return data;
         } catch (error) {
-            if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+            const isAuthEndpoint = endpoint.startsWith('/auth/login') || endpoint.startsWith('/auth/register');
+            if (error.status === 401 && !isAuthEndpoint && !options.skipAuth) {
                 localStorage.removeItem('bonbon_token');
                 localStorage.removeItem('bonbon_user');
-                window.location.href = '/';
             }
             throw error;
         }
     },
 
-    // Используем обычные функции, чтобы 'this' указывал на объект api
-    get(endpoint) {
-        return this.request(endpoint, { method: 'GET' });
+    get(endpoint, options = {}) {
+        return this.request(endpoint, { method: 'GET', ...options });
     },
     
-    post(endpoint, body) {
-        return this.request(endpoint, { method: 'POST', body });
+    post(endpoint, body, options = {}) {
+        return this.request(endpoint, { method: 'POST', body, ...options });
     },
     
-    put(endpoint, body) {
-        return this.request(endpoint, { method: 'PUT', body });
+    put(endpoint, body, options = {}) {
+        return this.request(endpoint, { method: 'PUT', body, ...options });
     },
     
-    // 'delete' переименован в 'del', так как delete - зарезервированное слово
-    del(endpoint) {
-        return this.request(endpoint, { method: 'DELETE' });
+    del(endpoint, options = {}) {
+        return this.request(endpoint, { method: 'DELETE', ...options });
     }
 };

@@ -1,0 +1,267 @@
+    <!-- AUTH MODAL -->
+    <div class="modal-overlay" id="auth-overlay"></div>
+    <div class="modal-box" id="auth-modal" onclick="event.stopPropagation()">
+    <div id="auth-window-panel" class="bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl shadow-2xl p-5 relative">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-serif text-2xl font-bold dark:text-white flex items-center gap-2" id="auth-modal-title">
+                <i data-lucide="user" class="w-5 h-5 text-[var(--accent-contrast)]"></i>
+                <span data-i18n="auth_title">Аккаунт</span>
+            </h3>
+            <button type="button" id="auth-close-btn" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition" aria-label="Закрыть">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="auth-view" class="space-y-5">
+            <p class="text-sm text-text-muted text-center leading-relaxed" data-i18n="auth_benefits">С авторизацией вам будут доступны оформление заказов, история покупок, бонусы, уведомления и другие функции.</p>
+            <p class="text-xs text-text-muted text-center" data-i18n="auth_google_hint">Войдите с помощью Google аккаунта</p>
+            <div class="flex justify-center">
+                <button type="button" class="google-btn google-login-btn flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl border border-gray-200/50 dark:border-gray-700/50 bg-white/50 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition text-sm font-medium text-text dark:text-white shadow-[0_2px_4px_rgba(0,0,0,0.02)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.06)] active:scale-[0.995] transition-all duration-200">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Google
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- 🔒 Модальное окно: Детали заказа (Админ) -->
+<div class="modal-overlay" id="admin-order-overlay" onclick="closeAdminOrderModal()"></div>
+<div class="modal-box admin-order-modal" id="admin-order-modal">
+    <div id="admin-order-panel" class="admin-order-panel bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl shadow-2xl p-5 relative">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-serif text-2xl font-bold dark:text-white flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-[var(--accent-contrast)]"></i>
+                <span>Детали заказа</span>
+            </h3>
+            <button type="button" onclick="closeAdminOrderModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div class="admin-order-content custom-cart-scroll" id="admin-order-content">
+            <!-- Заполняется через JS -->
+        </div>
+
+        <div class="flex justify-center mt-5 pt-1">
+            <button type="button" id="btn-complete-order" class="admin-order-complete-btn inline-flex px-8 py-3.5 rounded-2xl text-sm font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 items-center gap-2.5 relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+                <span class="relative z-10 flex items-center gap-2.5">
+                    <i data-lucide="check-circle" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                    <span>Завершить заказ</span>
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- 🔹 Модальное окно: Добавить / редактировать товар -->
+<div class="modal-overlay" id="add-product-overlay" onclick="closeAddProductModal()"></div>
+<div class="modal-box admin-product-modal" id="add-product-modal">
+    <div id="add-product-panel" class="admin-order-panel admin-product-panel bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-xl border border-white/60 dark:border-white/10 rounded-2xl shadow-2xl relative">
+        <div class="admin-product-panel__header flex justify-between items-center">
+            <h3 class="font-serif text-xl font-bold dark:text-white flex items-center gap-2">
+                <i data-lucide="cake" class="w-4 h-4 text-[var(--accent-contrast)]"></i>
+                <span id="add-product-modal-title">Добавить новый товар</span>
+            </h3>
+            <button type="button" onclick="closeAddProductModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <div class="admin-product-panel__scroll admin-order-content custom-cart-scroll">
+            <form id="add-product-form" onsubmit="saveProduct(event)" class="admin-product-form space-y-3">
+                <div>
+                    <label class="admin-product-label">Основная информация</label>
+                    <div class="admin-order-field admin-product-field space-y-2">
+                        <input type="text" id="new-cake-name" placeholder="Название, напр. Малиновый Чизкейк" class="admin-product-input w-full">
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="admin-product-field-item">
+                                <span class="admin-product-sublabel">Цена (Br)</span>
+                                <input type="number" id="new-cake-price" placeholder="100" min="0" class="admin-product-input w-full">
+                            </div>
+                            <div class="admin-product-field-item">
+                                <span class="admin-product-sublabel">Скидка (%)</span>
+                                <input type="number" id="new-cake-discount" placeholder="0" value="0" min="0" max="90" class="admin-product-input w-full">
+                            </div>
+                            <div class="admin-product-field-item">
+                                <span class="admin-product-sublabel">Вес</span>
+                                <input type="text" id="new-cake-weight" placeholder="1.0 кг" class="admin-product-input w-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="admin-product-label">Характеристики</label>
+                    <div class="admin-order-total admin-product-field grid grid-cols-3 gap-2">
+                        <div class="admin-product-field-item">
+                            <span class="admin-product-sublabel">Порции</span>
+                            <input type="number" id="new-cake-portions" placeholder="8" min="1" class="admin-product-input w-full">
+                        </div>
+                        <div class="admin-product-field-item">
+                            <span class="admin-product-sublabel">Количество (шт)</span>
+                            <input type="number" id="new-cake-stock" placeholder="10" min="0" class="admin-product-input w-full">
+                        </div>
+                        <div class="admin-product-field-item">
+                            <span class="admin-product-sublabel">Бейдж</span>
+                            <div class="admin-product-select admin-product-select--compact admin-product-select--none" data-select="new-cake-tag">
+                                <button type="button" class="admin-product-select__trigger" onclick="toggleAdminProductSelectMenu(event)" aria-haspopup="listbox" aria-expanded="false">
+                                    <span class="admin-product-select__icon-wrap"><i data-lucide="tag" class="admin-product-select__trigger-icon"></i></span>
+                                    <span class="admin-product-select__label">Без бейджа</span>
+                                    <i data-lucide="chevron-down" class="admin-product-select__chevron"></i>
+                                </button>
+                                <select id="new-cake-tag" class="sr-only" tabindex="-1" aria-hidden="true">
+                                    <option value="">Без бейджа</option>
+                                    <option value="New">New</option>
+                                    <option value="Hit">Хит</option>
+                                    <option value="Top">Топ</option>
+                                    <option value="Premium">Premium</option>
+                                </select>
+                                <div class="admin-product-select__menu hidden custom-cart-scroll" role="listbox" aria-label="Бейдж">
+                                    <button type="button" role="option" data-value="" class="admin-product-select__option admin-product-select__option--none is-selected" onclick="selectAdminProductOption(event)">
+                                        <i data-lucide="tag" class="admin-product-select__option-icon"></i>
+                                        <span class="admin-product-select__option-label">Без бейджа</span>
+                                        <i data-lucide="check" class="admin-product-select__check"></i>
+                                    </button>
+                                    <button type="button" role="option" data-value="New" class="admin-product-select__option admin-product-select__option--new" onclick="selectAdminProductOption(event)">
+                                        <i data-lucide="sparkles" class="admin-product-select__option-icon"></i>
+                                        <span class="admin-product-select__option-label">New</span>
+                                        <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                    </button>
+                                    <button type="button" role="option" data-value="Hit" class="admin-product-select__option admin-product-select__option--hit" onclick="selectAdminProductOption(event)">
+                                        <i data-lucide="flame" class="admin-product-select__option-icon"></i>
+                                        <span class="admin-product-select__option-label">Хит</span>
+                                        <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                    </button>
+                                    <button type="button" role="option" data-value="Top" class="admin-product-select__option admin-product-select__option--top" onclick="selectAdminProductOption(event)">
+                                        <i data-lucide="star" class="admin-product-select__option-icon"></i>
+                                        <span class="admin-product-select__option-label">Топ</span>
+                                        <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                    </button>
+                                    <button type="button" role="option" data-value="Premium" class="admin-product-select__option admin-product-select__option--premium" onclick="selectAdminProductOption(event)">
+                                        <i data-lucide="crown" class="admin-product-select__option-icon"></i>
+                                        <span class="admin-product-select__option-label">Premium</span>
+                                        <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="admin-product-label">Категория и изображения</label>
+                    <div class="admin-order-field admin-product-field space-y-2">
+                        <div class="admin-product-select admin-product-select--category admin-product-select--bento" data-select="new-cake-category">
+                            <button type="button" class="admin-product-select__trigger" onclick="toggleAdminProductSelectMenu(event)" aria-haspopup="listbox" aria-expanded="false">
+                                <span class="admin-product-select__icon-wrap"><i data-lucide="box" class="admin-product-select__trigger-icon"></i></span>
+                                <span class="admin-product-select__label">Бенто</span>
+                                <i data-lucide="chevron-down" class="admin-product-select__chevron"></i>
+                            </button>
+                            <select id="new-cake-category" class="sr-only" tabindex="-1" aria-hidden="true">
+                                <option value="bento">Бенто</option>
+                                <option value="classic">Классический</option>
+                                <option value="multi">Многоярусный</option>
+                                <option value="pastry">Пирожные</option>
+                                <option value="other">Другие</option>
+                            </select>
+                            <div class="admin-product-select__menu hidden custom-cart-scroll" role="listbox" aria-label="Категория">
+                                <button type="button" role="option" data-value="bento" class="admin-product-select__option admin-product-select__option--bento is-selected" onclick="selectAdminProductOption(event)">
+                                    <i data-lucide="box" class="admin-product-select__option-icon"></i>
+                                    <span class="admin-product-select__option-label">Бенто</span>
+                                    <i data-lucide="check" class="admin-product-select__check"></i>
+                                </button>
+                                <button type="button" role="option" data-value="classic" class="admin-product-select__option admin-product-select__option--classic" onclick="selectAdminProductOption(event)">
+                                    <i data-lucide="cake-slice" class="admin-product-select__option-icon"></i>
+                                    <span class="admin-product-select__option-label">Классический</span>
+                                    <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                </button>
+                                <button type="button" role="option" data-value="multi" class="admin-product-select__option admin-product-select__option--multi" onclick="selectAdminProductOption(event)">
+                                    <i data-lucide="layers" class="admin-product-select__option-icon"></i>
+                                    <span class="admin-product-select__option-label">Многоярусный</span>
+                                    <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                </button>
+                                <button type="button" role="option" data-value="pastry" class="admin-product-select__option admin-product-select__option--pastry" onclick="selectAdminProductOption(event)">
+                                    <i data-lucide="cookie" class="admin-product-select__option-icon"></i>
+                                    <span class="admin-product-select__option-label">Пирожные</span>
+                                    <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                </button>
+                                <button type="button" role="option" data-value="other" class="admin-product-select__option admin-product-select__option--other" onclick="selectAdminProductOption(event)">
+                                    <i data-lucide="grid-2x2" class="admin-product-select__option-icon"></i>
+                                    <span class="admin-product-select__option-label">Другие</span>
+                                    <i data-lucide="check" class="admin-product-select__check hidden"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="admin-product-field-item">
+                                <span class="admin-product-sublabel">Основное фото</span>
+                                <label class="admin-product-image-drop" id="new-cake-image-drop" for="new-cake-image-file" tabindex="0">
+                                    <input type="file" id="new-cake-image-file" class="sr-only" accept="image/*" onchange="handleProductImageSelect(event, 1)">
+                                    <input type="hidden" id="new-cake-image" value="">
+                                    <img id="new-cake-image-preview-img" class="admin-product-image-drop__img hidden" alt="">
+                                    <div id="new-cake-image-placeholder" class="admin-product-image-drop__placeholder">
+                                        <i data-lucide="image-plus" class="w-5 h-5"></i>
+                                        <span>Выбрать или вставить</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="admin-product-field-item">
+                                <span class="admin-product-sublabel">Второе фото</span>
+                                <label class="admin-product-image-drop" id="new-cake-image2-drop" for="new-cake-image2-file" tabindex="0">
+                                    <input type="file" id="new-cake-image2-file" class="sr-only" accept="image/*" onchange="handleProductImageSelect(event, 2)">
+                                    <input type="hidden" id="new-cake-image2" value="">
+                                    <img id="new-cake-image2-preview-img" class="admin-product-image-drop__img hidden" alt="">
+                                    <div id="new-cake-image2-placeholder" class="admin-product-image-drop__placeholder">
+                                        <i data-lucide="image-plus" class="w-5 h-5"></i>
+                                        <span>Выбрать или вставить</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="admin-product-label">Описание и состав</label>
+                    <div class="admin-order-field admin-product-field grid grid-cols-2 gap-2">
+                        <textarea id="new-cake-desc" rows="2" placeholder="Описание..." class="admin-product-input w-full resize-none"></textarea>
+                        <textarea id="new-cake-composition" rows="2" placeholder="Состав..." class="admin-product-input w-full resize-none"></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="admin-product-panel__footer flex justify-center">
+            <button type="submit" form="add-product-form" id="btn-save-product" class="admin-order-complete-btn admin-product-save-btn inline-flex px-6 py-2.5 rounded-xl text-sm font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 items-center gap-2 relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+                <span class="relative z-10 flex items-center gap-2">
+                    <i data-lucide="save" class="w-3.5 h-3.5 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                    <span id="btn-save-product-label">Добавить в каталог</span>
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- 🔹 Модальное окно: Ответ на отзыв (Админ) -->
+<div class="modal-overlay" id="admin-reply-overlay" onclick="closeAdminReplyModal()"></div>
+<div class="modal-box" id="admin-reply-modal" style="width: 90%; max-width: 480px; padding: 24px;">
+    <div class="flex justify-between items-center mb-6">
+        <h3 class="font-serif text-xl font-bold dark:text-white flex items-center gap-2">
+            <i data-lucide="reply" class="w-5 h-5 text-[var(--accent-contrast)]"></i> Ответ на отзыв
+        </h3>
+        <button onclick="closeAdminReplyModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+    <form onsubmit="submitAdminReply(event)" class="space-y-5">
+        <input type="hidden" id="admin-reply-review-id">
+        <div>
+            <label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-2">Текст ответа</label>
+            <textarea id="admin-reply-text" rows="4" required placeholder="Введите ваш ответ от имени администрации..."
+                class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition duration-200 dark:text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-white shadow-lg hover:shadow-xl hover:-translate-y-1 hover:text-black active:translate-y-0 active:shadow-md transition-all duration-300 flex items-center justify-center gap-2" style="background: var(--accent-contrast);">
+            <i data-lucide="send" class="w-4 h-4"></i> Отправить ответ
+        </button>
+    </form>
+</div>

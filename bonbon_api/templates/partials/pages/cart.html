@@ -1,0 +1,176 @@
+    <div id="page-cart" class="page">
+    <!-- Обертка для товаров и итогов (Скрывается, если пусто) -->
+    <div id="cart-wrapper" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-6 space-y-3 overflow-y-auto pr-3 custom-cart-scroll" id="cart-items" style="max-height: calc(100vh - 180px);"></div>
+    <!-- 🔽 УЛУЧШЕННЫЙ АКЦЕНТНЫЙ РАЗДЕЛИТЕЛЬ 🔽 -->
+    <div class="cart-column-divider hidden lg:flex lg:col-span-1 lg:col-start-7 justify-center items-stretch py-4 group cursor-default self-stretch">
+    <div class="relative w-full flex flex-col items-center justify-between h-full">
+    <!-- Верхний маркер -->
+    <div class="w-1.5 h-1.5 rounded-full bg-[var(--accent-contrast)] opacity-20 transition-all duration-300 group-hover:opacity-60"></div>
+    <!-- Основная линия -->
+    <div class="relative flex-1 w-[2px] bg-gradient-to-b from-transparent via-[var(--accent-contrast)] to-transparent rounded-full">
+    <div class="absolute inset-0 blur-[8px] bg-[var(--accent-contrast)] opacity-30 rounded-full"></div>
+    <!-- Центральный ромб -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 bg-[var(--accent-contrast)] rotate-45 rounded-sm shadow-lg z-10"></div>
+    </div>
+    <!-- Нижний маркер -->
+    <div class="w-1.5 h-1.5 rounded-full bg-[var(--accent-contrast)] opacity-20 transition-all duration-300 group-hover:opacity-60"></div>
+    </div>
+    </div>
+    <div class="lg:col-span-5 lg:col-start-8">
+        <div class="cart-checkout-panel bg-white/60 dark:bg-white/5 backdrop-blur-xl rounded-2xl p-5 border border-white/50 dark:border-white/10 sticky top-0">
+            
+            <!-- 🔹 Переключатель типа получения -->
+    <div class="mb-4">
+        <div class="cart-delivery-tabs flex bg-gray-100/50 dark:bg-black/20 p-1 rounded-xl border border-gray-200/40 dark:border-gray-700/40">
+            <button id="tab-delivery" onclick="switchDeliveryType('delivery')" class="flex-1 py-2 rounded-lg text-xs font-bold transition-all duration-200 shadow-sm text-[var(--accent-contrast)] bg-white dark:bg-white/10 flex items-center justify-center gap-1.5">
+                <i data-lucide="truck" class="w-3.5 h-3.5"></i> <span data-i18n="cart_delivery_tab">Доставка</span>
+            </button>
+            <button id="tab-pickup" onclick="switchDeliveryType('pickup')" class="flex-1 py-2 rounded-lg text-xs font-bold transition-all duration-200 text-text-muted hover:text-text flex items-center justify-center gap-1.5">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> <span data-i18n="cart_pickup_tab">Самовывоз</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="cart-checkout-panel__body">
+    <!-- 🔒 Контейнер с фиксированной высотой (гарантирует 0 скачков) -->
+    <div class="relative h-[165px] mb-5 pb-4 border-b border-gray-200/40 dark:border-gray-700/40 overflow-visible">
+        
+        <!-- 🟢 Блок Доставки -->
+        <div id="cart-delivery-block" class="absolute inset-0 flex flex-col justify-between p-0 transition-opacity duration-200 opacity-100 pointer-events-auto">
+            <div class="space-y-2 px-0">
+                <!-- Адрес -->
+                <div>
+                    <label class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-text-muted font-bold mb-1.5">
+                        <i data-lucide="map-pin" class="w-3 h-3"></i> <span data-i18n="cart_address_label">Адрес доставки</span>
+                    </label>
+                    <div class="cart-address-dropdown relative" id="cart-address-dropdown">
+                        <button type="button" id="cart-address-trigger" onclick="event.stopPropagation(); toggleCartAddressMenu();" class="cart-address-trigger cart-field w-full flex items-center gap-2 bg-white/80 dark:bg-black/30 border border-gray-200 dark:border-gray-700 rounded-xl px-3 py-2.5 text-xs text-left focus:outline-none focus:border-[var(--accent)] transition dark:text-white cursor-pointer" aria-haspopup="listbox" aria-expanded="false" aria-controls="cart-address-menu">
+                            <span id="cart-address-trigger-text" class="flex-1 min-w-0 truncate text-text-muted" data-i18n="cart_address_ph">Выберите адрес доставки...</span>
+                            <span class="cart-address-trigger__icon-wrap flex-shrink-0 w-4 h-4 flex items-center justify-center pointer-events-none" aria-hidden="true">
+                                <i data-lucide="chevron-down" class="cart-address-trigger__icon w-4 h-4 text-text-muted"></i>
+                            </span>
+                        </button>
+                        <select id="cart-address-select" class="sr-only" tabindex="-1" aria-hidden="true">
+                            <option value="">Выберите адрес доставки...</option>
+                        </select>
+                        <div id="cart-address-menu" class="cart-address-menu hidden z-[100] max-h-44 overflow-y-auto custom-cart-scroll rounded-xl border border-white/60 dark:border-white/10 bg-white/95 dark:bg-[#1a1a1a]/95 backdrop-blur-xl p-1.5" role="listbox"></div>
+                    </div>
+                </div>
+                <!-- Время -->
+                <div class="pt-2">
+                    <label class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-text-muted font-bold mb-1.5">
+                        <i data-lucide="clock" class="w-3 h-3"></i> <span data-i18n="cart_time_label">Выберите время</span>
+                    </label>
+                    <div id="delivery-time-slots" class="grid grid-cols-2 gap-1"></div>
+                    <div id="delivery-selected-info" class="sr-only"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 🟡 Блок Самовывоза -->
+        <div id="cart-pickup-block" class="absolute inset-0 flex flex-col justify-center items-center p-0 transition-opacity duration-200 opacity-0 pointer-events-none">
+            <div class="w-full max-w-xs space-y-2 px-3">
+                <!-- Карточка магазина -->
+                <div class="cart-surface-sm flex items-start gap-3 p-3 bg-[var(--accent-soft)]/40 dark:bg-white/5 rounded-xl border border-[var(--accent)]/20">
+                    <div class="w-8 h-8 rounded-lg bg-[var(--accent)]/20 flex items-center justify-center text-[var(--accent-contrast)] flex-shrink-0">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-text dark:text-white mb-0.5">Магазин Bonbon Reve</div>
+                        <div class="text-xs text-text-muted">г. Минск, ул. Долгобродская 16а</div>
+                    </div>
+                </div>
+                <!-- Режим работы -->
+                <div id="pickup-schedule-card" class="cart-surface-sm p-2 rounded-lg bg-white/50 dark:bg-white/5 border border-gray-200 dark:border-gray-700 text-center transition-all duration-300">
+                    <div id="pickup-schedule-text" class="text-xs font-medium text-text dark:text-text-dark"></div>
+                </div>
+                <div id="pickup-summary" class="text-[10px] text-text-muted text-center"></div>
+            </div>
+        </div>
+
+    </div>
+    <!-- 🔹 Способ оплаты (только для доставки) -->
+    <div id="payment-block" class="mb-5 pb-4 border-b border-gray-200/40 dark:border-gray-700/40">
+        <label class="block text-[10px] uppercase tracking-widest text-text-muted font-bold mb-2 flex items-center gap-1.5">
+            <i data-lucide="credit-card" class="w-3 h-3"></i> Способ оплаты
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+            <!-- Оплата картой -->
+            <label class="cursor-pointer group">
+                <input type="radio" name="payment_method" value="card" class="hidden peer">
+                <div class="cart-payment-option p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-black/20 text-center transition-all peer-checked:border-[var(--accent)] peer-checked:bg-[var(--accent)]/10 flex flex-col items-center gap-1.5 hover:border-gray-300 dark:hover:border-gray-600">
+                    <i data-lucide="credit-card" class="w-4 h-4 text-text-muted peer-checked:text-[var(--accent-contrast)]"></i>
+                    <span class="text-[11px] font-semibold text-text-muted peer-checked:text-[var(--accent-contrast)]">Картой</span>
+                </div>
+            </label>
+            <!-- Оплата наличными -->
+            <label class="cursor-pointer group">
+                <input type="radio" name="payment_method" value="cash" class="hidden peer">
+                <div class="cart-payment-option p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/50 dark:bg-black/20 text-center transition-all peer-checked:border-[var(--accent)] peer-checked:bg-[var(--accent)]/10 flex flex-col items-center gap-1.5 hover:border-gray-300 dark:hover:border-gray-600">
+                    <i data-lucide="banknote" class="w-4 h-4 text-text-muted peer-checked:text-[var(--accent-contrast)]"></i>
+                    <span class="text-[11px] font-semibold text-text-muted peer-checked:text-[var(--accent-contrast)]">Наличными</span>
+                </div>
+            </label>
+        </div>
+    </div>
+
+    <!-- 🔹 Бонусный баланс -->
+    <div class="mb-4 pb-3 border-b border-gray-200/40 dark:border-gray-700/40">
+        <div class="flex items-center justify-between mb-2">
+            <label class="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-text-muted font-bold">
+                <i data-lucide="gift" class="w-3 h-3"></i> Бонусный счёт
+            </label>
+            <span id="bonus-balance-display" class="text-xs font-bold text-[var(--accent-contrast)]">0 Br</span>
+        </div>
+        <label class="cart-surface-sm flex items-center justify-between p-3 bg-white/60 dark:bg-white/5 border border-gray-200 dark:border-gray-700 rounded-xl cursor-pointer transition hover:border-[var(--accent)]/50">
+            <span class="text-xs font-medium text-text dark:text-white">Списать бонусы</span>
+            <div class="relative">
+                <input type="checkbox" id="bonus-toggle" class="sr-only peer" onchange="updateCartTotals()">
+                <div class="w-10 h-5 bg-gray-200 dark:bg-gray-700 rounded-full peer-checked:bg-[var(--accent-contrast)] transition-colors"></div>
+                <div class="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow-md transform transition-transform peer-checked:translate-x-5"></div>
+            </div>
+        </label>
+        <!-- 🔹 Динамическая информация о начислении/списании -->
+        <div id="bonus-calc-info" class="text-[10px] text-text-muted -mt-1 text-right leading-tight empty:hidden"></div>
+    </div>
+    </div>
+
+    <div class="cart-checkout-panel__footer">
+    <!-- 🔹 Итого + Доставка -->
+    <div class="flex justify-between items-center font-bold text-lg dark:text-white mb-4">
+        <span data-i18n="cart_pay">К оплате</span>
+        <span id="cart-total" class="text-[var(--accent-contrast)]">0 Br</span>
+    </div>
+    <!-- 🔹 Новая строка: Стоимость доставки -->
+    <div id="delivery-cost-row" class="flex justify-between items-center text-[13px] text-text-muted mt-1.5 mb-5">
+        <span data-i18n="cart_delivery_cost">Доставка:</span>
+        <span id="delivery-cost-display" class="font-medium">0 Br</span>
+    </div>
+    <div class="flex justify-center">
+    <button onclick="checkout()" class="cart-checkout-btn w-auto px-6 py-3.5 rounded-2xl text-sm font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 inline-flex items-center justify-center relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+        <span class="relative z-10 flex items-center justify-center gap-2.5">
+            <i data-lucide="shopping-bag" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+            <span data-i18n="btn_checkout">Оформить заказ</span>
+        </span>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+    </button>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <!-- Пустое состояние (Показываем, если пусто) -->
+    <div id="cart-empty" class="hidden min-h-[60vh] flex flex-col items-center justify-center text-center py-10">
+    <div class="empty-state-icon mb-8">
+    <i data-lucide="shopping-bag" class="empty-state-icon__glyph"></i>
+    </div>
+    <h3 class="text-2xl font-serif font-bold text-text dark:text-white mb-3" data-i18n="empty_cart">Корзина пуста</h3>
+    <p class="text-base text-text-muted mb-8 max-w-md" data-i18n="cart_empty_hint">Добавляйте десерты из каталога, чтобы оформить заказ</p>
+    <button onclick="router('catalog')" class="px-8 py-4 rounded-2xl text-base font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 inline-flex items-center relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+        <span class="relative z-10" data-i18n="btn_add_cakes">Добавить десерты</span>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+    </button>
+    </div>
+    </div>
+

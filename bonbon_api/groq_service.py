@@ -1,6 +1,18 @@
 from groq import Groq
 from config import Config
+from image_service import image_service
 import json
+import os
+KNOWN_GROQ_MODEL_ALIASES = {
+    'llama-3.1-70b-versati': 'llama-3.3-70b-versatile',
+    'llama-3.1-70b-versatile': 'llama-3.3-70b-versatile',
+}
+
+
+def resolve_groq_model():
+    model = (os.getenv('GROQ_MODEL') or Config.GROQ_MODEL or 'llama-3.3-70b-versatile').strip()
+    return KNOWN_GROQ_MODEL_ALIASES.get(model, model)
+
 
 class GroqAIService:
     def __init__(self):
@@ -11,8 +23,8 @@ class GroqAIService:
         Генерация дизайна торта с помощью Groq AI
         """
         system_prompt = """
-        Ты — профессиональный кондитер и дизайнер тортов Bonbon Rêve.
-        Твоя задача — создать идеальное описание торта на основе пожеланий клиента.
+        Ты - профессиональный кондитер и дизайнер тортов Bonbon Rêve.
+        Твоя задача - создать идеальное описание торта на основе пожеланий клиента.
         
         Отвечай ТОЛЬКО в формате JSON со следующей структурой:
         {
@@ -32,7 +44,8 @@ class GroqAIService:
             "allergens": ["яйца", "молоко", "орехи"],
             "preparation_time": "2-3 дня",
             "color_scheme": ["розовый", "белый", "золотой"],
-            "decoration_ideas": ["живые цветы", "ягоды", "шоколадные подтёки"]
+            "decoration_ideas": ["живые цветы", "ягоды", "шоколадные подтёки"],
+            "image_prompt": "Detailed English prompt for photorealistic cake photography: professional patisserie studio shot, elegant custom cake, soft lighting, shallow depth of field, 8k"
         }
         
         Учитывай:
@@ -54,7 +67,7 @@ class GroqAIService:
         
         try:
             response = self.client.chat.completions.create(
-                model=Config.GROQ_MODEL,
+                model=resolve_groq_model(),
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt}
@@ -65,6 +78,14 @@ class GroqAIService:
             )
             
             result = json.loads(response.choices[0].message.content)
+            image_prompt = result.get('image_prompt') or image_service.build_fallback_image_prompt(result, prompt)
+            image_result = image_service.generate_cake_image(image_prompt)
+
+            if image_result.get('image_url'):
+                result['image_url'] = image_result['image_url']
+            if not image_result.get('success'):
+                result['image_warning'] = image_result.get('error')
+
             return {
                 'success': True,
                 'data': result
@@ -97,7 +118,7 @@ class GroqAIService:
         
         try:
             response = self.client.chat.completions.create(
-                model=Config.GROQ_MODEL,
+                model=resolve_groq_model(),
                 messages=[
                     {"role": "system", "content": "Отвечай только в формате JSON массива"},
                     {"role": "user", "content": prompt}

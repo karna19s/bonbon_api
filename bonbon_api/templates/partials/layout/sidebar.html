@@ -1,0 +1,29 @@
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar bg-white/70 dark:bg-[#1A1A1A]/70 backdrop-blur-xl border-r border-gray-200/50 dark:border-gray-800 flex flex-col flex-shrink-0 transition-colors duration-300 rounded-r-2xl">
+    <!-- Логотип -->
+    <div class="flex items-center justify-center h-16 mt-10">
+        <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-contrast)] flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-[var(--accent)]/20 flex-shrink-0">BR</div>
+    </div>
+    
+    <!-- Навигация -->
+    <nav class="flex flex-col items-center justify-evenly flex-1 w-full px-1">
+        <button onclick="router('home')" class="nav-btn group relative" data-page="home"><i data-lucide="home" class="w-7 h-7 flex-shrink-0"></i><span class="nav-label" data-i18n="nav_home">Главная</span></button>
+        <button onclick="router('catalog')" class="nav-btn group relative" data-page="catalog"><i data-lucide="layout-grid" class="w-7 h-7 flex-shrink-0"></i><span class="nav-label" data-i18n="nav_catalog">Каталог</span></button>
+        <button onclick="router('cart')" class="nav-btn group relative" data-page="cart">
+        <i data-lucide="shopping-bag" class="w-7 h-7 flex-shrink-0"></i>
+        <span id="cart-count" class="absolute top-0.5 right-0.5 text-[7px] bg-text text-white dark:bg-white dark:text-text px-0.5 py-0.5 rounded-full hidden" style="min-width:12px;height:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);">0</span>
+        <span class="nav-label" data-i18n="nav_cart">Корзина</span>
+        </button>
+        <button onclick="router('contacts')" class="nav-btn group relative" data-page="contacts"><i data-lucide="phone" class="w-7 h-7 flex-shrink-0"></i><span class="nav-label" data-i18n="nav_contacts">Контакты</span></button>
+        <button onclick="router('about')" class="nav-btn group relative" data-page="about"><i data-lucide="info" class="w-7 h-7 flex-shrink-0"></i><span class="nav-label" data-i18n="nav_about">О нас</span></button>
+    </nav>
+
+    <!-- Нижние кнопки -->
+    <div class="px-1 pb-4 flex flex-col items-center gap-1">
+        <div class="w-6 h-px bg-gray-200 dark:bg-gray-700 mx-auto mb-2"></div>
+        <button onclick="openSupport()" class="nav-btn group relative">
+            <i data-lucide="circle-help" class="w-7 h-7 flex-shrink-0"></i>
+            <span class="nav-label" data-i18n="nav_support">Поддержка</span>
+        </button>
+    </div>
+    </aside>

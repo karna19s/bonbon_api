@@ -1,0 +1,49 @@
+    <div id="page-builder" class="page">
+        <div id="ai-chat-shell" class="ai-studio">
+            <div class="ai-studio-panel">
+                <div class="ai-studio-header">
+                    <div class="ai-studio-header__main">
+                        <div class="ai-studio-header__icon">
+                            <i data-lucide="wand-sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="ai-studio-header__title" data-i18n="ai_hero_title">Студия AI-конструктора</h2>
+                            <p class="ai-studio-header__sub" data-i18n="ai_hero_sub">Опишите торт - получите концепцию и визуализацию</p>
+                        </div>
+                    </div>
+                    <button type="button" class="ai-studio-back" onclick="router('catalog')" aria-label="В каталог" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+                        <span class="relative z-10 flex items-center gap-2">
+                            <span data-i18n="ai_back_catalog">В каталог</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <div class="ai-studio-back__shine"></div>
+                    </button>
+                </div>
+
+                <div id="ai-chat-messages" class="ai-studio-feed scrollbar-hide">
+                    <div id="ai-chat-intro" class="ai-welcome-card ai-row--in">
+                        <div class="ai-welcome-card__icon">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div class="ai-welcome-card__body">
+                            <span class="ai-welcome-card__label" data-i18n="ai_label">Bonbon AI</span>
+                            <p class="ai-welcome-card__text" data-i18n="ai_welcome">
+                                Привет! Нажмите «Начать» - я спрошу, как вам удобнее: описать торт самому или пройти конструктор.
+                            </p>
+                            <button type="button" id="ai-quiz-start" class="ai-quiz-start-btn" data-i18n="ai_start_btn">Начать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ai-chat-input-area" class="ai-studio-compose">
+                    <p class="ai-studio-compose__hint" id="ai-compose-hint" aria-live="polite"></p>
+                    <form id="ai-chat-form" class="ai-studio-form">
+                        <input type="text" id="ai-chat-input" name="prompt" class="ai-studio-input" data-i18n="ai_input_ph" placeholder="Опишите торт вашей мечты…" autocomplete="off" disabled>
+                        <button type="submit" id="ai-chat-send" class="ai-studio-send" aria-label="Отправить">
+                            <i data-lucide="arrow-up" class="w-[18px] h-[18px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>

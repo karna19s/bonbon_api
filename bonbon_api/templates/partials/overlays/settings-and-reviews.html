@@ -1,0 +1,263 @@
+    <!-- MODAL SETTINGS -->
+    <div class="modal-overlay" id="settings-overlay" onclick="closeSettings()"></div>
+    <div class="modal-box" id="settings-modal" style="width: 90%; max-width: 480px; padding: 24px;">
+        <!-- Шапка -->
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="font-serif text-2xl font-bold dark:text-white flex items-center gap-2">
+                <i data-lucide="settings" class="w-5 h-5 text-[var(--accent-contrast)]"></i> <span data-i18n="settings_title">Настройки</span>
+            </h3>
+            <!-- Обычный крестик (без вращения), как в остальных окнах -->
+            <button onclick="closeSettings()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- 🔹 Табы в стиле "пилюли" -->
+        <div class="flex bg-gray-100/50 dark:bg-black/20 p-1 rounded-xl border border-gray-200/40 dark:border-gray-700/40 mb-6">
+            <button onclick="switchSettingsTab('general')" id="tab-general" class="tab-pill flex-1 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-[var(--accent-contrast)] bg-white dark:bg-white/10 shadow-sm" data-tab="general">
+                <i data-lucide="user" class="w-4 h-4"></i><span data-i18n="tab_general">Общие</span>
+            </button>
+            <button onclick="switchSettingsTab('admin')" id="tab-admin" class="tab-pill flex-1 py-2.5 rounded-lg text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 text-text-muted hover:text-text" data-tab="admin">
+                <i data-lucide="shield" class="w-4 h-4"></i><span data-i18n="tab_admin">Админ</span>
+            </button>
+        </div>
+
+        <!-- 🔹 Контейнер контента -->
+        <div class="min-h-[350px] relative">
+            
+            <!-- 1. ОБЩИЕ НАСТРОЙКИ (Скролл убран) -->
+            <div class="settings-content absolute inset-0 transition-opacity duration-200 px-1" id="content-general">
+                <div class="space-y-4 pb-4 flex flex-col items-center max-w-md mx-auto w-full">
+                    <!-- Оформление -->
+                    <div class="p-4 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 shadow-sm w-full">
+                        <h4 class="font-semibold text-text dark:text-white mb-4 flex items-center gap-2 text-[10px] uppercase tracking-widest">
+                            <i data-lucide="palette" class="w-4 h-4 text-[var(--accent-contrast)]"></i> <span data-i18n="label_appearance_section">Оформление</span>
+                        </h4>
+                        <!-- Dark Mode -->
+                        <div class="flex items-center justify-between p-3 bg-white/80 dark:bg-black/20 rounded-xl border border-gray-200 dark:border-gray-700/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gray-700 to-gray-900 dark:from-gray-600 dark:to-gray-800 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="moon" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-bold text-text dark:text-white" data-i18n="dark_mode">Тёмная тема</div>
+                                    <div class="text-[10px] text-text-muted" data-i18n="dark_mode_hint">Переключить тему оформления</div>
+                                </div>
+                            </div>
+                            <div class="switch-track" id="dark-switch" onclick="toggleDarkMode()">
+                                <div class="switch-thumb"></div>
+                            </div>
+                        </div>
+                        <!-- Цветовая тема -->
+                        <div>
+                            <label class="text-[10px] uppercase tracking-widest text-text-muted font-bold block mb-2" data-i18n="label_theme">Цветовая тема</label>
+                            <div class="grid grid-cols-4 gap-3">
+                                <button type="button" class="theme-btn-wrapper group" data-theme="default" onclick="setTheme('default')">
+                                    <div class="theme-btn bg-gradient-to-br from-[#E8C4C4] to-[#D4AFAF] shadow-md group-hover:scale-105 transition-transform">
+                                        <span class="theme-btn-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                    </div>
+                                    <div class="theme-btn-label text-[10px] text-center mt-1.5 text-text-muted font-medium" data-i18n="theme_classic">Классика</div>
+                                </button>
+                                <button type="button" class="theme-btn-wrapper group" data-theme="mint" onclick="setTheme('mint')">
+                                    <div class="theme-btn bg-gradient-to-br from-[#C9D4CE] to-[#A8C3BC] shadow-md group-hover:scale-105 transition-transform">
+                                        <span class="theme-btn-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                    </div>
+                                    <div class="theme-btn-label text-[10px] text-center mt-1.5 text-text-muted font-medium" data-i18n="theme_mint">Мята</div>
+                                </button>
+                                <button type="button" class="theme-btn-wrapper group" data-theme="lavender" onclick="setTheme('lavender')">
+                                    <div class="theme-btn bg-gradient-to-br from-[#D4C4E8] to-[#BFAFD4] shadow-md group-hover:scale-105 transition-transform">
+                                        <span class="theme-btn-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                    </div>
+                                    <div class="theme-btn-label text-[10px] text-center mt-1.5 text-text-muted font-medium" data-i18n="theme_lavender">Лаванда</div>
+                                </button>
+                                <button type="button" class="theme-btn-wrapper group" data-theme="sunset" onclick="setTheme('sunset')">
+                                    <div class="theme-btn bg-gradient-to-br from-[#E8C4A0] to-[#D4AFA0] shadow-md group-hover:scale-105 transition-transform">
+                                        <span class="theme-btn-check" aria-hidden="true"><i data-lucide="check"></i></span>
+                                    </div>
+                                    <div class="theme-btn-label text-[10px] text-center mt-1.5 text-text-muted font-medium" data-i18n="theme_sunset">Закат</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Язык -->
+                    <div class="p-4 rounded-2xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 shadow-sm w-full">
+                        <h4 class="font-semibold text-text dark:text-white mb-3 flex items-center gap-2 text-[10px] uppercase tracking-widest">
+                            <i data-lucide="globe" class="w-4 h-4 text-[var(--accent-contrast)]"></i> <span data-i18n="label_lang_section">Язык / Language</span>
+                        </h4>
+                        <div class="lang-toggle flex" id="lang-toggle">
+                            <div class="lang-slider absolute"></div>
+                            <button class="lang-btn active flex-1 py-2.5 text-sm font-semibold relative z-10 transition-colors" onclick="setLang('ru')">RU</button>
+                            <button class="lang-btn flex-1 py-2.5 text-sm font-semibold relative z-10 transition-colors" onclick="setLang('en')">EN</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. АДМИН (Скролл убран) -->
+            <div class="settings-content absolute inset-0 hidden transition-opacity duration-200 px-1" id="content-admin">
+                <div class="space-y-4 pb-4 flex flex-col items-center justify-center h-full max-w-md mx-auto w-full">
+                    <!-- Карточка входа -->
+                    <div class="bg-gradient-to-br from-gray-900 to-gray-800 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-5 text-white shadow-lg w-full">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                                <i data-lucide="shield" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-serif font-bold text-lg" data-i18n="admin_panel_title">Панель администратора</h4>
+                                <p class="text-[10px] text-gray-400" data-i18n="admin_panel_sub">Управление системой</p>
+                            </div>
+                        </div>
+                        <div id="admin-login-form" class="space-y-3">
+                            <div>
+                                <label class="text-[10px] uppercase tracking-widest text-gray-400 block mb-1.5" data-i18n="admin_pass_label">Код доступа</label>
+                                <input type="password" id="admin-pass-input" data-i18n="admin_pass_ph" placeholder="••••••" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-white/50 transition placeholder:text-gray-500" autocomplete="off">
+                            </div>
+                            <button type="button" onclick="handleAdminLogin()" class="w-full inline-flex px-8 py-3.5 rounded-2xl text-sm font-bold text-gray-900 bg-white shadow-md hover:-translate-y-1 active:translate-y-0 transition-all duration-300 items-center justify-center gap-2.5 relative overflow-hidden group/btn">
+                                <span class="relative z-10 flex items-center gap-2.5">
+                                    <i data-lucide="log-in" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                                    <span data-i18n="admin_pass_btn">Войти</span>
+                                </span>
+                            </button>
+                        </div>
+                        <div id="admin-success-msg" hidden class="admin-success-msg mt-4 p-4 rounded-xl bg-green-500/20 border border-green-500/30 text-sm w-full gap-3">
+                            <div class="flex items-center justify-center gap-2 text-center">
+                                <i data-lucide="check-circle" class="w-4 h-4 text-green-400 flex-shrink-0"></i>
+                                <span class="font-semibold" data-i18n="admin_active">Режим активен</span>
+                            </div>
+                            <p class="text-[10px] text-gray-400 text-center" data-i18n="admin_active_hint">Нажмите «Выйти из режима», чтобы снова ввести код доступа</p>
+                            <button type="button" onclick="deactivateAdminSession()" class="w-full py-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-semibold transition flex items-center justify-center gap-2">
+                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="admin_deactivate">Выйти из режима</span>
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-gray-500 mt-3 italic text-center" data-i18n="admin_hint">* Код по умолчанию: admin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="quick-order-overlay" onclick="closeQuickOrder()"></div>
+    <div class="modal-box" id="quick-order-modal"><div class="flex justify-between items-center mb-6"><h3 class="font-serif text-xl font-bold dark:text-white" data-i18n="quick_order">Быстрый заказ</h3><button onclick="closeQuickOrder()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition"><i data-lucide="x" class="w-4 h-4"></i></button></div><div class="space-y-4"><select class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition dark:text-white"><option data-i18n="opt_select">Выберите торт...</option><option>Шоколадный Трюфель</option><option>Ягодный Мусс</option><option>Бенто-мини</option></select><input type="date" class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition dark:text-white"><button onclick="handleQuickOrder()" class="w-full py-3 rounded-xl font-bold text-white hover:text-text transition shadow-lg" style="background: var(--accent-contrast);" data-i18n="btn_order">Заказать</button></div></div>
+    <div class="modal-overlay" id="all-notif-overlay" onclick="closeAllNotifications()"></div>
+    <div class="modal-box" id="all-notif-modal" style="width: 400px; max-height: 80vh; overflow-y: auto;"><div class="flex justify-between items-center mb-4 sticky top-0 bg-white/95 dark:bg-[#1A1A1A]/95 backdrop-blur-xl py-2 -mx-6 px-6 z-10"><h3 class="font-serif text-xl font-bold dark:text-white" data-i18n="all_notif_title">Все уведомления</h3><button onclick="closeAllNotifications()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition"><i data-lucide="x" class="w-4 h-4"></i></button></div><div class="space-y-2" id="all-notif-list"></div><div class="mt-4 pt-4 border-t border-gray-200/50 dark:border-gray-700/50 text-center"><button onclick="markAllRead(); closeAllNotifications()" class="text-xs text-[var(--accent-contrast)] hover:underline">Отметить все как прочитанные</button></div></div>
+    <!-- Окно просмотра отзыва и ответов -->
+    <div class="modal-overlay" id="review-detail-overlay" onclick="closeReviewDetail()"></div>
+    <div class="modal-box" id="review-detail-modal" style="width: 90%; max-width: 420px; padding: 24px;">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-serif text-2xl font-bold dark:text-white flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5 text-[var(--accent-contrast)]"></i><span data-i18n="review_detail_title">Просмотр отзыва</span>
+            </h3>
+            <button onclick="closeReviewDetail()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        
+        <div class="space-y-5 max-h-[75vh] overflow-y-auto custom-cart-scroll pr-1">
+            <!-- ЭКРАН 1: Просмотр отзыва -->
+            <div id="review-view" class="w-full">
+                <div class="flex items-center gap-3 mb-4">
+                    <div id="detail-avatar" class="review-modal-avatar w-12 h-12 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-contrast)] flex items-center justify-center text-white font-bold shadow-md flex-shrink-0">АК</div>
+                    <div>
+                        <div id="detail-name" class="font-bold text-text dark:text-white">Имя</div>
+                        <div id="detail-email" class="text-xs text-text-muted">email</div>
+                        <div id="detail-stars" class="flex text-yellow-400 text-xs mt-1"></div>
+                    </div>
+                </div>
+                
+                <div class="review-modal-text bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm dark:text-white shadow-[0_2px_4px_rgba(0,0,0,0.02),inset_0_1px_0_rgba(255,255,255,0.6)] hover:shadow-[0_4px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] transition-shadow duration-200 mb-4">
+                    <p id="detail-text" class="text-text dark:text-text-dark-muted leading-relaxed italic"></p>
+                </div>
+                
+                <div id="review-replies-list" class="mb-4 space-y-2 max-h-28 overflow-y-auto custom-cart-scroll hidden"></div>
+                <div id="no-replies-msg" class="hidden text-center py-4 text-sm text-text-muted italic">Ответов пока нет</div>
+                
+                <div class="flex justify-between items-center pt-3 border-t border-gray-200 dark:border-gray-700">
+                    <span id="detail-date" class="text-xs text-text-muted">Дата</span>
+                    <button onclick="switchToReplyView()" class="text-[var(--accent-contrast)] font-bold hover:text-text dark:hover:text-white hover:underline flex items-center gap-1 text-sm transition-colors duration-300">
+                        Ответить <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ЭКРАН 2: Форма ответа -->
+            <div id="reply-view" class="hidden w-full">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif text-xl font-bold dark:text-white"><span data-i18n="review_reply_title">Ваш ответ</span></h3>
+                    <button onclick="switchToReviewView()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <form onsubmit="submitReply(event)" class="space-y-5">
+                    <div class="review-modal-info p-2.5 rounded-xl bg-[var(--accent-soft)]/50 dark:bg-white/5 border border-[var(--accent)]/20 text-xs text-text-muted flex items-center gap-2">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i> Ответ публикуется автоматически от имени вашего аккаунта
+                    </div>
+                    <div>
+                        <label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-2">Ответ</label>
+                        <textarea id="reply-text" rows="4" required placeholder="Напишите ваш ответ..." 
+                            class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition duration-200 dark:text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] shadow-[0_2px_4px_rgba(0,0,0,0.02),inset_0_1px_0_rgba(255,255,255,0.6)] hover:shadow-[0_4px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] active:scale-[0.998] resize-none"></textarea>
+                    </div>
+                    <div class="flex justify-center">
+                        <button type="submit" class="inline-flex px-8 py-3.5 rounded-2xl text-sm font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 items-center gap-2.5 relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+                            <span class="relative z-10 flex items-center gap-2.5">
+                                <i data-lucide="send" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                                <span data-i18n="review_submit">Отправить ответ</span>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="reply-overlay" onclick="closeReplyModal()"></div>
+    <div class="modal-box" id="reply-modal" style="width: 400px;"><div class="flex justify-between items-center mb-6"><h3 class="font-serif text-xl font-bold dark:text-white" data-i18n="review_reply_title">Ваш ответ</h3><button onclick="closeReplyModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition"><i data-lucide="x" class="w-4 h-4"></i></button></div><form onsubmit="submitReply(event)" class="space-y-4"><div><label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-1">Ваше имя</label><input type="text" id="reply-name" required placeholder="Bonbon Reve" class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition dark:text-white focus:border-[var(--accent)]"></div><div><label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-1">Ответ</label><textarea id="reply-text" rows="4" required placeholder="Напишите ваш ответ..." class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition dark:text-white focus:border-[var(--accent)] resize-none"></textarea></div><button type="submit" class="w-full py-3 rounded-xl font-bold text-white hover:text-text transition shadow-lg flex items-center justify-center gap-2" style="background: var(--accent-contrast);"><i data-lucide="send" class="w-4 h-4"></i> Отправить ответ</button></form></div>
+    <div class="modal-overlay" id="review-overlay" onclick="closeReviewModal()"></div>
+    <div class="modal-box" id="review-modal" style="width: 90%; max-width: 420px; padding: 24px;">
+    <div class="flex justify-between items-center mb-4">
+        <h3 class="font-serif text-2xl font-bold dark:text-white flex items-center gap-2">
+        <i data-lucide="pen-tool" class="w-5 h-5 text-[var(--accent-contrast)]"></i><span data-i18n="review_write_title">Оставить отзыв</span>
+        </h3>
+        <button onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center hover:bg-gray-200 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+    
+    <form onsubmit="submitReview(event)" class="space-y-5">
+  <div class="review-modal-info p-2.5 rounded-xl bg-[var(--accent-soft)]/50 dark:bg-white/5 border border-[var(--accent)]/20 text-xs text-text-muted flex items-center gap-2">
+    <i data-lucide="user" class="w-3.5 h-3.5"></i> Отзыв публикуется автоматически от имени вашего аккаунта
+  </div>
+  
+  <div>
+    <label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-2">Оценка</label>
+    <div class="flex gap-1 text-gray-300 dark:text-gray-600 text-2xl cursor-pointer py-1" id="star-rating">
+      <i data-lucide="star" class="w-6 h-6 transition"></i>
+      <i data-lucide="star" class="w-6 h-6 transition"></i>
+      <i data-lucide="star" class="w-6 h-6 transition"></i>
+      <i data-lucide="star" class="w-6 h-6 transition"></i>
+      <i data-lucide="star" class="w-6 h-6 transition"></i>
+    </div>
+    <input type="hidden" id="rating-value" value="0">
+  </div>
+
+  <div>
+    <label class="text-xs uppercase tracking-widest text-text-muted font-bold block mb-2">Отзыв</label>
+    <textarea rows="4" required placeholder="Расскажите о ваших впечатлениях..."
+      class="w-full bg-gray-50/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none transition duration-200 dark:text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] shadow-[0_2px_4px_rgba(0,0,0,0.02),inset_0_1px_0_rgba(255,255,255,0.6)] hover:shadow-[0_4px_8px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)] active:scale-[0.998] resize-none"></textarea>
+  </div>
+
+  <div class="flex justify-center">
+  <button type="submit" class="inline-flex px-8 py-3.5 rounded-2xl text-sm font-semibold text-white hover:text-black shadow-[0_4px_16px_rgba(212,175,175,0.4),0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.3)] hover:shadow-[0_8px_32px_rgba(212,175,175,0.6),0_4px_12px_rgba(0,0,0,0.15),inset_0_1px_0_rgba(255,255,255,0.4)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.3),inset_0_2px_4px_rgba(0,0,0,0.1)] transition-all duration-300 items-center gap-2.5 relative overflow-hidden group/btn" style="background: linear-gradient(135deg, var(--accent-contrast), var(--accent));">
+    <span class="relative z-10 flex items-center gap-2.5">
+      <i data-lucide="send" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+      <span data-i18n="review_send">Отправить отзыв</span>
+    </span>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+  </button>
+  </div>
+</form>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span id="toast-message" class="toast__message"></span>
+        <button type="button" id="toast-undo-btn" class="toast__undo hidden">Отмена</button>
+    </div>

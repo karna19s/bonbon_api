@@ -1,0 +1,194 @@
+    <div id="page-about" class="page">
+    <div class="w-full h-full flex flex-col gap-6">
+        
+    <!-- Интерактивный блок "Философия" -->
+        <section class="about-philosophy-grid flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Левая колонка: Типографика + Статистика -->
+        <div class="about-philosophy-left lg:col-span-4 flex flex-col space-y-5 relative pt-1">
+            <div class="absolute -left-10 -top-10 w-32 h-32 bg-[var(--accent)]/15 rounded-full blur-2xl pointer-events-none"></div>
+            <div>
+            
+            
+    <div>
+    <h2 class="text-3xl lg:text-4xl font-serif font-bold dark:text-white leading-[1.15] mb-3" data-i18n="about_title">
+        Вкус, рождённый <br>
+        <span class="relative italic font-light text-[var(--accent-contrast)] inline-block ml-60">
+        <span class="absolute -inset-x-2 -inset-y-1 bg-[var(--accent)]/10 rounded-lg -rotate-1 blur-sm -z-10"></span>
+        с любовью
+        </span>
+    </h2>
+    </div>
+
+    <!-- Описание -->
+    <p class="about-desc text-base lg:text-lg text-text-muted leading-relaxed pl-3 border-l-2 border-[var(--accent)]/30 dark:border-[var(--accent)]/20 transition-colors duration-300 hover:border-[var(--accent)]/60" data-i18n="about_desc">
+    Мы верим, что десерт - это эмоция. Каждый этап создания проходит через руки мастера. Только честные ингредиенты и внимание к деталям.
+    </p>
+    </div>
+
+    <!-- Статистика (минималистичный дизайн без фона) -->
+    <div class="grid grid-cols-2 gap-3 mt-10">
+    <div class="p-4 text-center transition-all duration-300 hover:-translate-y-0.5 group">
+        <div class="text-2xl font-serif font-bold text-[var(--accent-contrast)] transition-colors group-hover:text-text">100%</div>
+        <div class="text-[10px] uppercase tracking-wider text-text-muted mt-1.5 font-medium" data-i18n="about_stat_natural">Натурально</div>
+    </div>
+    <div class="p-4 text-center transition-all duration-300 hover:-translate-y-0.5 group">
+        <div class="text-2xl font-serif font-bold text-[var(--accent-contrast)] transition-colors group-hover:text-text" data-i18n="about_stat_years">5 лет</div>
+        <div class="text-[10px] uppercase tracking-wider text-text-muted mt-1.5 font-medium" data-i18n="about_stat_exp">Опыта</div>
+    </div>
+    </div>
+    </div>
+
+        <!-- Правая колонка: Карточки с оверлеем -->
+    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+        
+        <!-- Карточка 1: Премиум ингредиенты -->
+        <div class="about-card group relative p-6 rounded-3xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 hover:border-[var(--accent)]/50 hover:shadow-lg hover:shadow-[var(--accent)]/10 transition-all duration-500 text-left overflow-hidden cursor-pointer" onclick="toggleCardOverlay(this)">
+            <div class="relative z-10 flex flex-col h-full card-content transition-opacity duration-300">
+                <div class="flex items-start gap-4 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] dark:bg-white/10 flex items-center justify-center text-[var(--accent-contrast)] flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-sm">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif font-bold dark:text-white mb-1 transition-colors" data-i18n="about_card1_title">Премиум ингредиенты</h3>
+                        <p class="text-sm text-text-muted/80 leading-relaxed" data-i18n="about_card1_short">Бельгийский Callebaut, фермерские яйца и сливки 33%, сезонные ягоды с проверенных хозяйств.</p>
+                    </div>
+                </div>
+                <!-- 🔹 Теперь видна сразу -->
+                <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-[var(--accent-contrast)]">
+                    <span data-i18n="about_more">Подробнее</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
+            </div>
+            <!-- Упрощённый оверлей -->
+            <div class="card-overlay absolute inset-0 bg-white/95 dark:bg-[#1A1A1A]/95 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none scale-95 transition-all duration-300 z-20">
+                <button onclick="toggleCardOverlay(this.closest('.about-card')); event.stopPropagation();" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-text-muted transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <p class="text-sm text-text-muted/90 leading-relaxed">
+                    Мы работаем исключительно с поставщиками премиум-класса. Бельгийский шоколад Callebaut, французское масло Isigny Sainte-Mère, фермерские яйца категории С0. Это гарантирует стабильный вкус и абсолютную безопасность.
+                </p>
+            </div>
+        </div>
+
+        <!-- Карточка 2: Ручной декор -->
+        <div class="about-card group relative p-6 rounded-3xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 hover:border-[var(--accent)]/50 hover:shadow-lg hover:shadow-[var(--accent)]/10 transition-all duration-500 text-left overflow-hidden cursor-pointer" onclick="toggleCardOverlay(this)">
+            <div class="relative z-10 flex flex-col h-full card-content transition-opacity duration-300">
+                <div class="flex items-start gap-4 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] dark:bg-white/10 flex items-center justify-center text-[var(--accent-contrast)] flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-sm">
+                        <i data-lucide="palette" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif font-bold dark:text-white mb-1 transition-colors">Ручной декор</h3>
+                        <p class="text-sm text-text-muted/80 leading-relaxed">Каждый элемент создаётся вручную. От зеркальной глазури до шоколадных фигурок и живых цветов.</p>
+                    </div>
+                </div>
+                <!-- 🔹 Теперь видна сразу -->
+                <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-[var(--accent-contrast)]">
+                    <span data-i18n="about_more">Подробнее</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
+            </div>
+            <!-- Упрощённый оверлей -->
+            <div class="card-overlay absolute inset-0 bg-white/95 dark:bg-[#1A1A1A]/95 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none scale-95 transition-all duration-300 z-20">
+                <button onclick="toggleCardOverlay(this.closest('.about-card')); event.stopPropagation();" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-text-muted transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <p class="text-sm text-text-muted/90 leading-relaxed">
+                    Наши кондитеры - художники. Каждый элемент декора создаётся вручную: от темперирования шоколада до лепки сахарных цветов и съедобной каллиграфии. Это требует часов кропотливой работы, но результат того стоит.
+                </p>
+            </div>
+        </div>
+
+        <!-- Карточка 3: Контроль качества -->
+        <div class="about-card group relative p-6 rounded-3xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 hover:border-[var(--accent)]/50 hover:shadow-lg hover:shadow-[var(--accent)]/10 transition-all duration-500 text-left overflow-hidden cursor-pointer" onclick="toggleCardOverlay(this)">
+            <div class="relative z-10 flex flex-col h-full card-content transition-opacity duration-300">
+                <div class="flex items-start gap-4 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] dark:bg-white/10 flex items-center justify-center text-[var(--accent-contrast)] flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-sm">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif font-bold dark:text-white mb-1 transition-colors">Контроль качества</h3>
+                        <p class="text-sm text-text-muted/80 leading-relaxed">Многоступенчатая проверка на каждом этапе. Сертификаты и ежедневные тесты свежести.</p>
+                    </div>
+                </div>
+                <!-- 🔹 Теперь видна сразу -->
+                <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-[var(--accent-contrast)]">
+                    <span data-i18n="about_more">Подробнее</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
+            </div>
+            <!-- Упрощённый оверлей -->
+            <div class="card-overlay absolute inset-0 bg-white/95 dark:bg-[#1A1A1A]/95 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none scale-95 transition-all duration-300 z-20">
+                <button onclick="toggleCardOverlay(this.closest('.about-card')); event.stopPropagation();" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-text-muted transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <p class="text-sm text-text-muted/90 leading-relaxed">
+                    Безопасность - наш приоритет. Каждый продукт проходит 3 этапа проверки: входящее сырьё, процесс приготовления, финальная упаковка. Мы соблюдаем стандарты и ежедневно проводим тесты.
+                </p>
+            </div>
+        </div>
+
+        <!-- Карточка 4: С заботой о вас -->
+        <div class="about-card group relative p-6 rounded-3xl bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 hover:border-[var(--accent)]/50 hover:shadow-lg hover:shadow-[var(--accent)]/10 transition-all duration-500 text-left overflow-hidden cursor-pointer" onclick="toggleCardOverlay(this)">
+            <div class="relative z-10 flex flex-col h-full card-content transition-opacity duration-300">
+                <div class="flex items-start gap-4 mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] dark:bg-white/10 flex items-center justify-center text-[var(--accent-contrast)] flex-shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500 shadow-sm">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif font-bold dark:text-white mb-1 transition-colors">С заботой о вас</h3>
+                        <p class="text-sm text-text-muted/80 leading-relaxed">Учитываем аллергии, предпочтения по сахару и создаём уникальные дизайны под ваш праздник.</p>
+                    </div>
+                </div>
+                <!-- 🔹 Теперь видна сразу -->
+                <div class="mt-auto pt-4 flex items-center gap-2 text-xs font-semibold text-[var(--accent-contrast)]">
+                    <span data-i18n="about_more">Подробнее</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </div>
+            </div>
+            <!-- Упрощённый оверлей -->
+            <div class="card-overlay absolute inset-0 bg-white/95 dark:bg-[#1A1A1A]/95 flex flex-col items-center justify-center p-6 text-center opacity-0 pointer-events-none scale-95 transition-all duration-300 z-20">
+                <button onclick="toggleCardOverlay(this.closest('.about-card')); event.stopPropagation();" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-white/10 flex items-center justify-center text-text-muted transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <p class="text-sm text-text-muted/90 leading-relaxed">
+                    Ваш праздник уникален, как и ваш торт. Мы учитываем аллергии, предпочтения по уровню сахара, дизайн-концепцию мероприятия. Создаём десерты, которые идеально вписываются в вашу личную историю.
+                </p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+        <!-- =========================================
+            КАРУСЕЛЬ ОТЗЫВОВ (ОСТАВЛЕН БЕЗ ИЗМЕНЕНИЙ)
+            ========================================= -->
+        <div class="col-span-12 w-full">
+        <div class="mt-2 mb-4"></div>
+        <!-- Убрали pt-2 и уменьшили mb-4 до mb-2 -->
+        <div class="flex justify-between items-end mb-2">
+            <div>
+            <h2 class="text-2xl font-serif font-medium dark:text-white" data-i18n="reviews_section_title">Отзывы наших клиентов</h2>
+            <p class="text-[11px] text-text-muted mt-0.5" data-i18n="reviews_section_hint">Нажмите на карточку, чтобы прочитать полный текст или ответить</p>
+            </div>
+            <button onclick="openReviewModal()" class="hidden md:flex px-6 py-3 rounded-2xl text-sm font-semibold text-[var(--accent-contrast)] bg-[var(--accent-soft)] dark:bg-white/10 shadow-[0_4px_16px_rgba(212,175,175,0.25),0_2px_4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] hover:bg-[var(--accent)] hover:text-white hover:shadow-[0_8px_32px_rgba(212,175,175,0.45),0_4px_12px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.2),inset_0_2px_4px_rgba(0,0,0,0.04)] transition-all duration-300 items-center gap-2 relative overflow-hidden group/btn">
+            <span class="relative z-10 flex items-center gap-2">
+                <i data-lucide="pen-tool" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                <span data-i18n="review_write_title">Оставить отзыв</span>
+            </span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+            </button>
+        </div>
+        <div class="relative group overflow-hidden">
+            <button onclick="scrollReviews('left')" class="about-scroll-btn absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur flex items-center justify-center text-text hover:text-[var(--accent-contrast)] transition opacity-0 group-hover:opacity-100 disabled:opacity-50"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <button onclick="scrollReviews('right')" class="about-scroll-btn absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur flex items-center justify-center text-text hover:text-[var(--accent-contrast)] transition opacity-0 group-hover:opacity-100 disabled:opacity-50"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            <div id="reviews-container" class="flex gap-4 pb-5 px-3 scrollbar-hide overflow-hidden scroll-smooth"></div>
+        </div>
+        <div class="md:hidden mt-4 text-center">
+            <button onclick="openReviewModal()" class="flex items-center justify-center gap-2 w-full px-6 py-3 rounded-2xl text-sm font-semibold text-[var(--accent-contrast)] bg-[var(--accent-soft)] dark:bg-white/10 shadow-[0_4px_16px_rgba(212,175,175,0.25),0_2px_4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.8)] hover:bg-[var(--accent)] hover:text-white hover:shadow-[0_8px_32px_rgba(212,175,175,0.45),0_4px_12px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] hover:-translate-y-1 active:translate-y-0 active:shadow-[0_4px_12px_rgba(212,175,175,0.2),inset_0_2px_4px_rgba(0,0,0,0.04)] transition-all duration-300 relative overflow-hidden group/btn">
+                <span class="relative z-10 flex items-center gap-2">
+                    <i data-lucide="pen-tool" class="w-4 h-4 transition-transform group-hover/btn:-translate-y-0.5"></i>
+                    <span data-i18n="review_write_title">Оставить отзыв</span>
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover/btn:opacity-100 transition-opacity"></div>
+            </button>
+        </div>
+        </div>
+    </div>
+    </div>
